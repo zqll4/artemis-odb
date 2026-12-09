@@ -26,6 +26,18 @@ public class ComponentMapper<A extends Component> extends BaseComponentMapper<A>
     private final ComponentPool pool;
     private final ComponentRemover<A> purgatory;
 
+    /**
+     * No-arg constructor for proxy/delegating subclasses that resolve the real
+     * world-bound mapper dynamically instead of binding to a single {@link World}.
+     */
+    protected ComponentMapper() {
+        super(null);
+        this.components = null;
+        this.createTransmuter = null;
+        this.removeTransmuter = null;
+        this.pool = null;
+        this.purgatory = null;
+    }
 
     @SuppressWarnings("unchecked")
     public ComponentMapper(Class<A> type, World world) {
